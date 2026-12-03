@@ -1,5 +1,15 @@
 import {useCallback, useEffect, useState} from 'react';
-import {AlertCircle, Check, Lock, LogOut, Package, Shield, User} from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Eye,
+  EyeOff,
+  Lock,
+  LogOut,
+  Package,
+  Shield,
+  User,
+} from 'lucide-react';
 import {INDIAN_STATES, type OrderRecord, type UserProfile} from '../types';
 import {formatINR} from '../utils/format';
 import {AdminDashboard} from './AdminPage';
@@ -38,10 +48,10 @@ export function AccountPortalPage({
   const [customerError, setCustomerError] = useState<string | null>(null);
   const [customerBusy, setCustomerBusy] = useState(false);
 
-  // Admin login/setup fields
-  const [adminConfigured, setAdminConfigured] = useState<boolean | null>(null);
-  const [adminPassword, setAdminPassword] = useState('');
-  const [adminConfirmPassword, setAdminConfirmPassword] = useState('');
+  // Admin simple code login/claim state
+  const [adminModeHint, setAdminModeHint] = useState<'first-run' | 'claimed' | 'env' | null>(null);
+  const [adminCode, setAdminCode] = useState('');
+  const [showAdminCode, setShowAdminCode] = useState(false);
   const [adminError, setAdminError] = useState<string | null>(null);
   const [adminBusy, setAdminBusy] = useState(false);
 
@@ -73,11 +83,16 @@ export function AccountPortalPage({
 
   useEffect(() => {
     fetch('/api/admin/status')
-      .then((res) => res.json())
-      .then((data: {configured?: boolean}) => {
-        setAdminConfigured(Boolean(data.configured));
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: {configured?: boolean; source?: 'env' | 'db' | 'none'} | null) => {
+        if (!data) return;
+        if (data.source === 'env') setAdminModeHint('env');
+        else if (data.configured) setAdminModeHint('claimed');
+        else setAdminModeHint('first-run');
       })
-      .catch(() => setAdminConfigured(true));
+      .catch(() => {
+        // Never assume configured on network blip; /api/admin/access handles both safely
+      });
   }, []);
 
   const loadAccountData = useCallback(async () => {
@@ -115,7 +130,7 @@ export function AccountPortalPage({
       }
       setOrders(ordData.orders || []);
     } catch {
-      // Ignore network errors silently or keep current state
+      // Ignore transient network errors
     } finally {
       setLoadingOrders(false);
     }
@@ -460,7 +475,7 @@ export function AccountPortalPage({
     );
   }
 
-  // Handlers for Customer Login/Signup and Admin Login/Setup
+  // Handlers for Customer Login/Signup and Simple Admin Access
   const handleCustomerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setCustomerError(null);
@@ -468,7 +483,9 @@ export function AccountPortalPage({
     try {
       const endpoint = authAction === 'signup' ? '/api/auth/signup' : '/api/auth/login';
       const payload =
-        authAction === 'signup' ? {fullName, email, password} : {email, password};
+        authAction === 'signup'
+          ? {fullName: fullName.trim(), email: email.trim(), password}
+          : {email: email.trim(), password};
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -493,81 +510,48 @@ export function AccountPortalPage({
     }
   };
 
-  const handleAdminSetup = async (e: React.FormEvent) => {
+  const handleAdminAccess = async (e: React.FormEvent) => {
     e.preventDefault();
     setAdminError(null);
-    if (adminPassword.length < 8) {
-      setAdminError('Password must be at least 8 characters.');
-      return;
-    }
-    if (adminPassword !== adminConfirmPassword) {
-      setAdminError('Passwords do not match.');
+
+    const trimmedCode = adminCode.trim();
+    if (trimmedCode.length < 4) {
+      setAdminError('Enter an access code of at least 4 characters.');
       return;
     }
 
     setAdminBusy(true);
     try {
-      const res = await fetch('/api/admin/setup', {
+      const res = await fetch('/api/admin/access', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({password: adminPassword}),
+        body: JSON.stringify({code: trimmedCode}),
       });
       const data = (await res.json()) as {token?: string; error?: string};
       if (!res.ok || !data.token) {
-        setAdminError(data.error || 'Setup failed.');
+        setAdminError(data.error || 'Incorrect admin access code.');
         setAdminBusy(false);
         return;
       }
-      setAdminConfigured(true);
-      setAdminPassword('');
-      setAdminConfirmPassword('');
+      setAdminCode('');
+      setAdminModeHint((prev) => (prev === 'first-run' ? 'claimed' : prev));
       onAdminAuth(data.token);
     } catch {
-      setAdminError('Network error during admin setup.');
-    } finally {
-      setAdminBusy(false);
-    }
-  };
-
-  const handleAdminLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAdminError(null);
-    if (!adminPassword) {
-      setAdminError('Enter your admin password.');
-      return;
-    }
-
-    setAdminBusy(true);
-    try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({password: adminPassword}),
-      });
-      const data = (await res.json()) as {token?: string; error?: string};
-      if (!res.ok || !data.token) {
-        setAdminError(data.error || 'Invalid admin password.');
-        setAdminBusy(false);
-        return;
-      }
-      setAdminPassword('');
-      onAdminAuth(data.token);
-    } catch {
-      setAdminError('Network error signing in.');
+      setAdminError('Network error connecting to store server. Please tap again.');
     } finally {
       setAdminBusy(false);
     }
   };
 
   return (
-    <main className="max-w-md mx-auto px-3.5 sm:px-6 py-10 sm:py-16">
+    <main className="max-w-md mx-auto px-3.5 sm:px-6 py-8 sm:py-16">
       <div className="bg-white border border-neutral-200 rounded-lg p-5 sm:p-8 space-y-6">
         {/* Segmented Switcher right in the Login Space: Customer vs Store Admin */}
         <div className="grid grid-cols-2 gap-1 p-1 bg-neutral-100 rounded-lg">
           <button
             type="button"
             onClick={() => setPortalMode('customer')}
-            className={`py-2.5 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+            className={`py-2.5 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[42px] ${
               portalMode === 'customer'
                 ? 'bg-white text-neutral-950 shadow-sm'
                 : 'text-neutral-600 hover:text-neutral-950'
@@ -579,7 +563,7 @@ export function AccountPortalPage({
           <button
             type="button"
             onClick={() => setPortalMode('admin')}
-            className={`py-2.5 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+            className={`py-2.5 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[42px] ${
               portalMode === 'admin'
                 ? 'bg-white text-neutral-950 shadow-sm'
                 : 'text-neutral-600 hover:text-neutral-950'
@@ -635,6 +619,8 @@ export function AccountPortalPage({
                 <input
                   id="custEmail"
                   type="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -709,14 +695,12 @@ export function AccountPortalPage({
             <div>
               <div className="flex items-center gap-2 text-neutral-950">
                 <Lock className="w-4 h-4" strokeWidth={1.75} />
-                <h1 className="font-display text-xl font-bold">
-                  {adminConfigured === false ? 'Set Up Store Admin' : 'Store Admin Sign In'}
-                </h1>
+                <h1 className="font-display text-xl font-bold">Store Admin Access</h1>
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-                {adminConfigured === false
-                  ? 'Create your store owner password to manage posters, stock levels, and orders.'
-                  : 'Enter the store owner password to access inventory and order management.'}
+                {adminModeHint === 'first-run'
+                  ? 'Choose any simple code (4+ characters) to set your store admin code and open the dashboard.'
+                  : 'Enter your simple store admin code to manage inventory, posters, and orders.'}
               </p>
             </div>
 
@@ -727,71 +711,55 @@ export function AccountPortalPage({
               </div>
             )}
 
-            {adminConfigured === false ? (
-              <form onSubmit={handleAdminSetup} className="space-y-4">
-                <div>
-                  <label htmlFor="adminNewPass" className="block text-sm font-medium text-neutral-800 mb-1">
-                    New Admin Password
-                  </label>
+            <form onSubmit={handleAdminAccess} noValidate className="space-y-4">
+              <div>
+                <label htmlFor="adminAccessCode" className="block text-sm font-medium text-neutral-800 mb-1">
+                  Admin Code
+                </label>
+                <div className="relative">
                   <input
-                    id="adminNewPass"
-                    type="password"
+                    id="adminAccessCode"
+                    type={showAdminCode ? 'text' : 'password'}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
                     required
-                    minLength={8}
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                    placeholder="Minimum 8 characters"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    value={adminCode}
+                    onChange={(e) => {
+                      setAdminCode(e.target.value);
+                      if (adminError) setAdminError(null);
+                    }}
+                    placeholder="Enter 4+ character code"
+                    className="w-full pl-3.5 pr-11 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 font-mono"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminCode((v) => !v)}
+                    aria-label={showAdminCode ? 'Hide code' : 'Show code'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-neutral-500 hover:text-neutral-900 cursor-pointer"
+                  >
+                    {showAdminCode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
-                <div>
-                  <label htmlFor="adminConfirmPass" className="block text-sm font-medium text-neutral-800 mb-1">
-                    Confirm Password
-                  </label>
-                  <input
-                    id="adminConfirmPass"
-                    type="password"
-                    required
-                    minLength={8}
-                    value={adminConfirmPassword}
-                    onChange={(e) => setAdminConfirmPassword(e.target.value)}
-                    placeholder="Repeat password"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={adminBusy}
-                  className="w-full py-3 min-h-[46px] bg-neutral-950 text-white text-sm font-semibold rounded-lg hover:bg-neutral-800 disabled:opacity-60 cursor-pointer"
-                >
-                  {adminBusy ? 'Claiming Admin Access...' : 'Claim Admin Access'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleAdminLogin} className="space-y-4">
-                <div>
-                  <label htmlFor="adminPass" className="block text-sm font-medium text-neutral-800 mb-1">
-                    Owner Password
-                  </label>
-                  <input
-                    id="adminPass"
-                    type="password"
-                    required
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                    placeholder="Enter admin password"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={adminBusy || adminConfigured === null}
-                  className="w-full py-3 min-h-[46px] bg-neutral-950 text-white text-sm font-semibold rounded-lg hover:bg-neutral-800 disabled:opacity-60 cursor-pointer"
-                >
-                  {adminBusy ? 'Signing In...' : 'Sign In as Admin'}
-                </button>
-              </form>
-            )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={adminBusy}
+                className="w-full py-3.5 min-h-[48px] bg-neutral-950 text-white text-sm font-semibold rounded-lg hover:bg-neutral-800 disabled:opacity-60 cursor-pointer"
+              >
+                {adminBusy
+                  ? 'Signing In...'
+                  : adminModeHint === 'first-run'
+                    ? 'Set Code & Open Admin'
+                    : 'Open Admin Dashboard'}
+              </button>
+            </form>
+
+            <p className="text-[11px] text-neutral-500 leading-relaxed">
+              Tip: You can set a fixed <code className="font-mono bg-neutral-100 px-1 rounded">ADMIN_ACCESS_CODE</code> in Settings &rarr; Secrets to use the exact same code across every phone and browser.
+            </p>
           </div>
         )}
       </div>

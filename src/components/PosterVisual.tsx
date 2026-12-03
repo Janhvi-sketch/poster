@@ -532,9 +532,658 @@ function renderSvgArtwork(preset: string) {
         </SvgGalleryFrame>
       );
 
-    default:
+    default: {
+      if (preset.startsWith('svg:sheet_')) {
+        return renderSheetArtwork(preset.slice('svg:sheet_'.length));
+      }
       return null;
+    }
   }
+}
+
+interface SheetSpec {
+  bg: string;
+  accent: string;
+  secondary: string;
+  ink: string;
+  label: string;
+  sub: string;
+  motif:
+    | 'samurai'
+    | 'sunset'
+    | 'astronaut'
+    | 'lotus'
+    | 'arcade'
+    | 'train'
+    | 'wave'
+    | 'city'
+    | 'sakura'
+    | 'eyes'
+    | 'dragon'
+    | 'whale'
+    | 'deer'
+    | 'gamepad'
+    | 'cinema'
+    | 'orbit'
+    | 'vinyl'
+    | 'sax'
+    | 'typo'
+    | 'lines'
+    | 'floral'
+    | 'torii'
+    | 'film'
+    | 'car'
+    | 'castle'
+    | 'desert'
+    | 'mountain'
+    | 'cat'
+    | 'mind'
+    | 'radio'
+    | 'zen'
+    | 'hero'
+    | 'lake'
+    | 'abstract'
+    | 'kpop'
+    | 'cricket'
+    | 'football'
+    | 'notes'
+    | 'guitar'
+    | 'piano'
+    | 'tv'
+    | 'stranger'
+    | 'hat'
+    | 'mugs'
+    | 'sherlock'
+    | 'cards'
+    | 'robot'
+    | 'alien'
+    | 'starmap'
+    | 'clock'
+    | 'moon'
+    | 'autumn'
+    | 'tropical'
+    | 'coral'
+    | 'leaf'
+    | 'waterfall'
+    | 'circles'
+    | 'bauhaus'
+    | 'stripes'
+    | 'panda'
+    | 'fox'
+    | 'penguin'
+    | 'boba'
+    | 'clouds'
+    | 'house'
+    | 'doggo';
+}
+
+const SHEET_SPECS: Record<string, SheetSpec> = {
+  samurai_neon: {bg: '#161326', accent: '#EF4444', secondary: '#F43F5E', ink: '#F8FAFC', label: 'NEON SAMURAI', sub: 'ANIME EDITION', motif: 'samurai'},
+  dreamscape: {bg: '#2D2A4A', accent: '#FB923C', secondary: '#C084FC', ink: '#FDF4FF', label: 'DREAMSCAPE', sub: 'AESTHETIC SERIES', motif: 'sunset'},
+  pixel_astronaut: {bg: '#172554', accent: '#60A5FA', secondary: '#FDE047', ink: '#FFFFFF', label: 'PIXEL GALAXY', sub: '8-BIT EXPLORER', motif: 'astronaut'},
+  lotus: {bg: '#132A24', accent: '#F472B6', secondary: '#34D399', ink: '#FAF5FF', label: 'LOTUS SERENITY', sub: 'BOTANICAL CALM', motif: 'lotus'},
+  retro_arcade: {bg: '#1E1B4B', accent: '#FACC15', secondary: '#EC4899', ink: '#FFFFFF', label: 'RETRO ARCADE', sub: 'GAME OVER · 1986', motif: 'arcade'},
+  midnight_train: {bg: '#1A1F36', accent: '#F59E0B', secondary: '#6366F1', ink: '#FEF3C7', label: 'MIDNIGHT TRAIN', sub: 'STATION NO. 09', motif: 'train'},
+  wave_rider: {bg: '#F4EFE4', accent: '#1E3A8A', secondary: '#3B82F6', ink: '#1E293B', label: 'WAVE RIDER', sub: 'KANAGAWA STUDY', motif: 'wave'},
+  cyber_city: {bg: '#0F172A', accent: '#22D3EE', secondary: '#D946EF', ink: '#F8FAFC', label: 'CYBER CITY', sub: 'DISTRICT 2088', motif: 'city'},
+  space_voyager: {bg: '#FDF2F8', accent: '#EC4899', secondary: '#1E293B', ink: '#1E293B', label: 'SPACE VOYAGER', sub: 'SAKURA ORBIT', motif: 'sakura'},
+  retro_sunset: {bg: '#1E1B2E', accent: '#F97316', secondary: '#FACC15', ink: '#FFFBEB', label: 'RETRO SUNSET', sub: 'HORIZON STUDY', motif: 'sunset'},
+  manga_eyes: {bg: '#FAFAFA', accent: '#18181B', secondary: '#52525B', ink: '#18181B', label: 'MANGA EYES', sub: 'INK MONOGRAPH', motif: 'eyes'},
+  dragon: {bg: '#18181B', accent: '#EA580C', secondary: '#FACC15', ink: '#FEF3C7', label: "DRAGON'S ROAR", sub: 'CRIMSON INK', motif: 'dragon'},
+  whale: {bg: '#0C4A6E', accent: '#38BDF8', secondary: '#BAE6FD', ink: '#F0F9FF', label: 'OCEAN DEPTHS', sub: 'DEEP BLUE STUDY', motif: 'whale'},
+  forest_spirit: {bg: '#143326', accent: '#F59E0B', secondary: '#6EE7B7', ink: '#ECFDF5', label: 'FOREST SPIRIT', sub: 'EMERALD WOODS', motif: 'deer'},
+  neon_controller: {bg: '#17153B', accent: '#38BDF8', secondary: '#C084FC', ink: '#F8FAFC', label: 'NEON DREAMS', sub: 'PRO CONTROLLER', motif: 'gamepad'},
+  vintage_cinema: {bg: '#F5EFE2', accent: '#B45309', secondary: '#1C1917', ink: '#1C1917', label: 'VINTAGE CINEMA', sub: '35MM PROJECTOR', motif: 'cinema'},
+  galactic_orbit: {bg: '#0F172A', accent: '#818CF8', secondary: '#F472B6', ink: '#F8FAFC', label: 'GALACTIC ORBIT', sub: 'EXOPLANET IX', motif: 'orbit'},
+  sakura_street: {bg: '#272030', accent: '#FDA4AF', secondary: '#F59E0B', ink: '#FFF1F2', label: 'SAKURA STREET', sub: 'KYOTO EVENING', motif: 'sakura'},
+  vinyl_vibes: {bg: '#EA580C', accent: '#18181B', secondary: '#FEF3C7', ink: '#18181B', label: 'VINYL VIBES', sub: '33⅓ RPM GROOVE', motif: 'vinyl'},
+  jazz_night: {bg: '#1C1917', accent: '#F59E0B', secondary: '#FB7185', ink: '#FEF3C7', label: 'JAZZ NIGHT', sub: 'BLUE BRASS CLUB', motif: 'sax'},
+  good_vibes: {bg: '#D97706', accent: '#18181B', secondary: '#FEF3C7', ink: '#18181B', label: 'GOOD VIBES', sub: 'BOLD TYPOGRAPHY', motif: 'typo'},
+  minimal_lines: {bg: '#F3EDE2', accent: '#18181B', secondary: '#A8A29E', ink: '#18181B', label: 'MINIMAL LINES', sub: 'CONTINUOUS INK', motif: 'lines'},
+  floral: {bg: '#F4EFE6', accent: '#D97706', secondary: '#3F6212', ink: '#1C1917', label: 'FLORAL WHISPERS', sub: 'BOTANICAL PRESS', motif: 'floral'},
+  samurai_sunset: {bg: '#7C2D12', accent: '#FBBF24', secondary: '#18181B', ink: '#FEF3C7', label: 'SAMURAI SUNSET', sub: 'SHRINE GATE', motif: 'torii'},
+  city_lights: {bg: '#1E1B4B', accent: '#38BDF8', secondary: '#F472B6', ink: '#F8FAFC', label: 'CITY LIGHTS', sub: 'ANIME METROPOLIS', motif: 'city'},
+  retro_film: {bg: '#F4EFE4', accent: '#B45309', secondary: '#1C1917', ink: '#1C1917', label: 'RETRO FILM', sub: 'SILVER SCREEN', motif: 'film'},
+  horizon_chase: {bg: '#2E1065', accent: '#F43F5E', secondary: '#FBBF24', ink: '#FFFBEB', label: 'HORIZON CHASE', sub: 'OUTRUN TURBO', motif: 'car'},
+  magic_realm: {bg: '#1E3A8A', accent: '#93C5FD', secondary: '#FDE047', ink: '#F8FAFC', label: 'MAGIC REALM', sub: 'TWILIGHT SPIRES', motif: 'castle'},
+  desert_wind: {bg: '#FDE68A', accent: '#B45309', secondary: '#166534', ink: '#1C1917', label: 'DESERT WIND', sub: 'SAGUARO VALLEY', motif: 'desert'},
+  tokyo_nights: {bg: '#0F172A', accent: '#EF4444', secondary: '#38BDF8', ink: '#F8FAFC', label: 'TOKYO NIGHTS', sub: 'TOWER DISTRICT', motif: 'city'},
+  street_art: {bg: '#E5E7EB', accent: '#EF4444', secondary: '#2563EB', ink: '#111827', label: 'STREET ART', sub: 'URBAN MURAL', motif: 'typo'},
+  vintage_car: {bg: '#F3EFE6', accent: '#DC2626', secondary: '#1E293B', ink: '#18181B', label: 'VINTAGE CAR', sub: 'CLASSIC ROADSTER', motif: 'car'},
+  mountain_trail: {bg: '#E2E8F0', accent: '#334155', secondary: '#15803D', ink: '#0F172A', label: 'MOUNTAIN TRAIL', sub: 'ALPINE PASS', motif: 'mountain'},
+  cosmic_cat: {bg: '#0F172A', accent: '#38BDF8', secondary: '#F472B6', ink: '#FFFFFF', label: 'COSMIC CAT', sub: 'SPACE NEKO', motif: 'cat'},
+  galaxy_mind: {bg: '#1E1B4B', accent: '#A855F7', secondary: '#22D3EE', ink: '#F8FAFC', label: 'GALAXY MIND', sub: 'NEURAL COSMOS', motif: 'mind'},
+  retro_radio: {bg: '#F5EFE4', accent: '#9A3412', secondary: '#18181B', ink: '#18181B', label: 'RETRO RADIO', sub: 'ANALOG FM', motif: 'radio'},
+  zen_garden: {bg: '#E7E5E4', accent: '#44403C', secondary: '#65A30D', ink: '#1C1917', label: 'ZEN GARDEN', sub: 'STONE BALANCE', motif: 'zen'},
+  fantasy_castle: {bg: '#312E81', accent: '#FBBF24', secondary: '#93C5FD', ink: '#FFFBEB', label: 'FANTASY CASTLE', sub: 'CITADEL KEEP', motif: 'castle'},
+  heroic_pose: {bg: '#7C2D12', accent: '#F59E0B', secondary: '#18181B', ink: '#FEF3C7', label: 'HEROIC POSE', sub: 'SOLAR WARRIOR', motif: 'hero'},
+  natures_calm: {bg: '#DBEAFE', accent: '#0369A1', secondary: '#15803D', ink: '#0F172A', label: "NATURE'S CALM", sub: 'DAWN REFLECTION', motif: 'lake'},
+  game_on: {bg: '#0F172A', accent: '#22D3EE', secondary: '#4ADE80', ink: '#F8FAFC', label: 'GAME ON', sub: 'RETRO HANDHELD', motif: 'gamepad'},
+  abstract_flow: {bg: '#F5EFE6', accent: '#EA580C', secondary: '#0F766E', ink: '#18181B', label: 'ABSTRACT FLOW', sub: 'ORGANIC STUDY', motif: 'abstract'},
+  kpop_vibes: {bg: '#2E1065', accent: '#C084FC', secondary: '#38BDF8', ink: '#F8FAFC', label: 'K-POP VIBES', sub: 'ARENA LIGHTSTICK', motif: 'kpop'},
+  seoul_skyline: {bg: '#3B0764', accent: '#E879F9', secondary: '#38BDF8', ink: '#FAF5FF', label: 'SEOUL SKYLINE', sub: 'NAMSAN NIGHT', motif: 'city'},
+  cricket: {bg: '#ECFDF5', accent: '#15803D', secondary: '#DC2626', ink: '#14532D', label: 'CRICKET FEVER', sub: 'PITCH EDITION', motif: 'cricket'},
+  football: {bg: '#064E3B', accent: '#FFFFFF', secondary: '#FACC15', ink: '#ECFDF5', label: 'FOOTBALL LIFE', sub: 'STADIUM NIGHT', motif: 'football'},
+  music_notes: {bg: '#FAF8F5', accent: '#18181B', secondary: '#D97706', ink: '#18181B', label: 'MUSIC NOTES', sub: 'SYMPHONY SHEET', motif: 'notes'},
+  guitar: {bg: '#F59E0B', accent: '#18181B', secondary: '#78350F', ink: '#18181B', label: 'GUITAR DREAMS', sub: 'ACOUSTIC SUNSET', motif: 'guitar'},
+  piano: {bg: '#FAF8F5', accent: '#18181B', secondary: '#71717A', ink: '#18181B', label: 'PIANO MELODY', sub: '88 KEYS STUDY', motif: 'piano'},
+  retro_tv: {bg: '#F3EFE6', accent: '#0F766E', secondary: '#B45309', ink: '#18181B', label: 'RETRO TV', sub: 'BROADCAST 1968', motif: 'tv'},
+  stranger: {bg: '#18181B', accent: '#DC2626', secondary: '#991B1B', ink: '#FCA5A5', label: 'HAWKINS 1983', sub: 'UPSIDE DOWN', motif: 'stranger'},
+  breaking_bad: {bg: '#F59E0B', accent: '#18181B', secondary: '#78350F', ink: '#18181B', label: 'DESERT CHEMIST', sub: 'SAY MY NAME', motif: 'hat'},
+  friends: {bg: '#FEF2F2', accent: '#DC2626', secondary: '#78350F', ink: '#18181B', label: 'COFFEE HOUSE', sub: 'CLASSIC SITCOM', motif: 'mugs'},
+  sherlock: {bg: '#1E293B', accent: '#D97706', secondary: '#E2E8F0', ink: '#F8FAFC', label: 'SHERLOCK', sub: 'BAKER ST. MYSTERY', motif: 'sherlock'},
+  house_cards: {bg: '#18181B', accent: '#F8FAFC', secondary: '#DC2626', ink: '#F8FAFC', label: 'HOUSE OF CARDS', sub: 'DRAMA ARCHIVE', motif: 'cards'},
+  cosmic_journey: {bg: '#090D16', accent: '#60A5FA', secondary: '#A855F7', ink: '#F8FAFC', label: 'COSMIC JOURNEY', sub: 'DEEP NEBULA', motif: 'orbit'},
+  robot: {bg: '#F3EFE6', accent: '#475569', secondary: '#EF4444', ink: '#1E293B', label: 'ROBOT DREAMS', sub: 'TIN COMPANION', motif: 'robot'},
+  future_tech: {bg: '#0F172A', accent: '#06B6D4', secondary: '#3B82F6', ink: '#ECFEFF', label: 'FUTURE TECH', sub: 'CYBER MATRIX', motif: 'mind'},
+  space_odyssey: {bg: '#0B1120', accent: '#38BDF8', secondary: '#F8FAFC', ink: '#F8FAFC', label: 'SPACE ODYSSEY', sub: 'ORBITAL VIEW', motif: 'astronaut'},
+  alien: {bg: '#052E16', accent: '#4ADE80', secondary: '#14532D', ink: '#DCFCE7', label: 'ALIEN WORLD', sub: 'AREA 51 FILE', motif: 'alien'},
+  star_map: {bg: '#0F172A', accent: '#E2E8F0', secondary: '#60A5FA', ink: '#F8FAFC', label: 'STAR MAP', sub: 'CONSTELLATIONS', motif: 'starmap'},
+  planetary: {bg: '#090D16', accent: '#3B82F6', secondary: '#FDE047', ink: '#F8FAFC', label: 'PLANETARY VIEW', sub: 'SOLAR HORIZON', motif: 'orbit'},
+  lunar_clock: {bg: '#EDE4D3', accent: '#1C1917', secondary: '#9A3412', ink: '#1C1917', label: 'LUNAR ECLIPSE', sub: 'ASTRAL DIAL', motif: 'clock'},
+  nebula_moon: {bg: '#0F172A', accent: '#FDE68A', secondary: '#818CF8', ink: '#F8FAFC', label: 'NEBULA DREAM', sub: 'CRESCENT NIGHT', motif: 'moon'},
+  calm_waters: {bg: '#E0F2FE', accent: '#0284C7', secondary: '#0F172A', ink: '#0F172A', label: 'CALM WATERS', sub: 'FJORD MORNING', motif: 'lake'},
+  autumn_path: {bg: '#431407', accent: '#F97316', secondary: '#FACC15', ink: '#FFEDD5', label: 'AUTUMN PATH', sub: 'MAPLE AVENUE', motif: 'autumn'},
+  snowy_peak: {bg: '#F1F5F9', accent: '#1E3A8A', secondary: '#94A3B8', ink: '#0F172A', label: 'SNOWY PEAK', sub: 'SUMMIT RIDGE', motif: 'mountain'},
+  tropical: {bg: '#FEF3C7', accent: '#0D9488', secondary: '#EA580C', ink: '#134E4A', label: 'TROPICAL VIBES', sub: 'PALM COAST', motif: 'tropical'},
+  coral_reef: {bg: '#083344', accent: '#FB7185', secondary: '#FACC15', ink: '#ECFEFF', label: 'CORAL REEF', sub: 'MARINE STUDY', motif: 'coral'},
+  leaf_study: {bg: '#F4EFE4', accent: '#15803D', secondary: '#3F6212', ink: '#14532D', label: 'LEAF STUDY', sub: 'HERBARIUM', motif: 'leaf'},
+  desert_dunes: {bg: '#FFEDD5', accent: '#C2410C', secondary: '#EA580C', ink: '#431407', label: 'DESERT DUNES', sub: 'GOLDEN SANDS', motif: 'desert'},
+  forest_path: {bg: '#052E16', accent: '#84CC16', secondary: '#16A34A', ink: '#ECFCCB', label: 'FOREST PATH', sub: 'SUNLIT PINES', motif: 'autumn'},
+  waterfall: {bg: '#ECFDF5', accent: '#0284C7', secondary: '#15803D', ink: '#0F172A', label: 'WATERFALL', sub: 'MOSSY CASCADE', motif: 'waterfall'},
+  minimal_circle: {bg: '#F5EFE6', accent: '#D97706', secondary: '#9A3412', ink: '#1C1917', label: 'MINIMAL CIRCLE', sub: 'SPHERE STUDY', motif: 'circles'},
+  geometric: {bg: '#F8FAFC', accent: '#2563EB', secondary: '#EF4444', ink: '#0F172A', label: 'GEOMETRIC ART', sub: 'FORM & COLOR', motif: 'bauhaus'},
+  modern_shapes: {bg: '#FAF7F0', accent: '#0F766E', secondary: '#E11D48', ink: '#18181B', label: 'MODERN SHAPES', sub: 'PRISM STUDY', motif: 'abstract'},
+  color_blocks: {bg: '#FAF8F5', accent: '#1D4ED8', secondary: '#F59E0B', ink: '#18181B', label: 'COLOR BLOCKS', sub: 'MINIMAL GRID', motif: 'bauhaus'},
+  fluid_forms: {bg: '#1E1B4B', accent: '#EC4899', secondary: '#38BDF8', ink: '#FFFFFF', label: 'FLUID FORMS', sub: 'CHROMA WAVE', motif: 'abstract'},
+  bold_stripes: {bg: '#FEF3C7', accent: '#E11D48', secondary: '#7C3AED', ink: '#18181B', label: 'BOLD STRIPES', sub: 'DIAGONAL STUDY', motif: 'stripes'},
+  bauhaus_grid: {bg: '#F3EDE2', accent: '#DC2626', secondary: '#EAB308', ink: '#18181B', label: 'BAUHAUS STYLE', sub: 'WEIMAR GRID', motif: 'bauhaus'},
+  retro_shapes: {bg: '#FAF5EB', accent: '#EA580C', secondary: '#0F766E', ink: '#18181B', label: 'RETRO SHAPES', sub: '1970 ARCHES', motif: 'circles'},
+  artistic_blend: {bg: '#FFFFFF', accent: '#3B82F6', secondary: '#F43F5E', ink: '#18181B', label: 'ARTISTIC BLEND', sub: 'COLOR VENN', motif: 'circles'},
+  kawaii_cat: {bg: '#FFF1F2', accent: '#FB7185', secondary: '#18181B', ink: '#18181B', label: 'KAWAII CAT', sub: 'CUTE EDITION', motif: 'cat'},
+  panda: {bg: '#F7FEE7', accent: '#18181B', secondary: '#65A30D', ink: '#18181B', label: 'PANDA LOVE', sub: 'BAMBOO FRIEND', motif: 'panda'},
+  little_fox: {bg: '#FFF7ED', accent: '#EA580C', secondary: '#18181B', ink: '#18181B', label: 'LITTLE FOX', sub: 'WOODLAND TOON', motif: 'fox'},
+  penguin: {bg: '#F0F9FF', accent: '#0F172A', secondary: '#F59E0B', ink: '#0F172A', label: 'HAPPY PENGUIN', sub: 'CHILLY BUDDY', motif: 'penguin'},
+  boba: {bg: '#FDF2F8', accent: '#F472B6', secondary: '#92400E', ink: '#18181B', label: 'BUBBLE TEA', sub: 'BOBA CLUB', motif: 'boba'},
+  clouds: {bg: '#E0F2FE', accent: '#FFFFFF', secondary: '#FDE047', ink: '#0F172A', label: 'DREAMY CLOUDS', sub: 'SKY DAYDREAM', motif: 'clouds'},
+  starry_cute: {bg: '#1E1B4B', accent: '#FDE047', secondary: '#93C5FD', ink: '#FFFFFF', label: 'STARRY NIGHT', sub: 'SLEEPY MOON', motif: 'moon'},
+  cozy_home: {bg: '#FEFCE8', accent: '#F43F5E', secondary: '#38BDF8', ink: '#18181B', label: 'COZY HOME', sub: 'COTTAGE TOON', motif: 'house'},
+  doggo: {bg: '#FEF3C7', accent: '#D97706', secondary: '#18181B', ink: '#18181B', label: 'HAPPY DOGGO', sub: 'SHIBA SMILE', motif: 'doggo'},
+};
+
+function renderSheetMotif(spec: SheetSpec) {
+  switch (spec.motif) {
+    case 'samurai':
+    case 'hero':
+      return (
+        <>
+          <circle cx="150" cy="135" r="72" fill={spec.accent} opacity="0.85" />
+          <path d="M126 270 L138 148 L150 132 L162 148 L174 270 Z" fill="#09090B" />
+          <circle cx="150" cy="118" r="14" fill="#09090B" />
+          <line x1="92" y1="210" x2="212" y2="144" stroke="#F8FAFC" strokeWidth="4" />
+        </>
+      );
+    case 'wave':
+      return (
+        <>
+          <circle cx="210" cy="96" r="28" fill="#DC2626" opacity="0.85" />
+          <path d="M20 265 Q80 120 170 175 Q125 188 148 228 Q205 185 280 245 L280 285 L20 285 Z" fill={spec.accent} />
+          <path d="M40 265 Q95 165 155 198" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
+        </>
+      );
+    case 'astronaut':
+      return (
+        <>
+          <circle cx="65" cy="70" r="3" fill={spec.secondary} />
+          <circle cx="235" cy="85" r="4" fill={spec.secondary} />
+          <circle cx="150" cy="145" r="54" fill={spec.accent} opacity="0.25" />
+          <rect x="118" y="138" width="64" height="84" rx="20" fill="#F8FAFC" stroke="#18181B" strokeWidth="3" />
+          <circle cx="150" cy="118" r="32" fill="#FFFFFF" stroke="#18181B" strokeWidth="3" />
+          <rect x="128" y="104" width="44" height="24" rx="10" fill="#1E293B" />
+        </>
+      );
+    case 'lotus':
+      return (
+        <>
+          <ellipse cx="150" cy="238" rx="85" ry="18" fill={spec.secondary} opacity="0.6" />
+          <path d="M150 96 Q182 152 150 226 Q118 152 150 96 Z" fill={spec.accent} />
+          <path d="M150 226 Q94 185 88 134 Q130 156 150 226 Z" fill={spec.accent} opacity="0.85" />
+          <path d="M150 226 Q206 185 212 134 Q170 156 150 226 Z" fill={spec.accent} opacity="0.85" />
+        </>
+      );
+    case 'arcade':
+    case 'gamepad':
+      return (
+        <>
+          <rect x="72" y="64" width="156" height="205" rx="14" fill="#0F172A" stroke={spec.accent} strokeWidth="3" />
+          <rect x="92" y="88" width="116" height="86" rx="6" fill="#1E293B" />
+          <circle cx="122" cy="212" r="14" fill={spec.secondary} />
+          <circle cx="176" cy="204" r="9" fill={spec.accent} />
+          <circle cx="196" cy="222" r="9" fill={spec.secondary} />
+        </>
+      );
+    case 'train':
+    case 'city':
+      return (
+        <>
+          <rect x="38" y="86" width="40" height="190" fill={spec.secondary} opacity="0.45" />
+          <rect x="90" y="54" width="52" height="222" fill={spec.accent} opacity="0.55" />
+          <rect x="154" y="98" width="44" height="178" fill={spec.secondary} opacity="0.4" />
+          <rect x="210" y="72" width="48" height="204" fill={spec.accent} opacity="0.45" />
+          <rect x="108" y="138" width="84" height="118" rx="10" fill={spec.accent} stroke="#09090B" strokeWidth="2.5" />
+          <rect x="122" y="156" width="56" height="36" rx="4" fill="#FEF3C7" />
+        </>
+      );
+    case 'sakura':
+    case 'floral':
+    case 'leaf':
+      return (
+        <>
+          <circle cx="150" cy="142" r="68" fill={spec.accent} opacity="0.28" />
+          <path d="M150 264 Q146 185 150 94" stroke={spec.secondary} strokeWidth="4" fill="none" />
+          <circle cx="120" cy="128" r="22" fill={spec.accent} />
+          <circle cx="178" cy="142" r="20" fill={spec.accent} />
+          <circle cx="148" cy="100" r="24" fill={spec.accent} />
+          <circle cx="148" cy="164" r="18" fill={spec.accent} opacity="0.85" />
+        </>
+      );
+    case 'eyes':
+      return (
+        <>
+          <path d="M36 165 Q150 86 264 165 Q150 236 36 165 Z" fill="#FFFFFF" stroke="#18181B" strokeWidth="5" />
+          <circle cx="150" cy="162" r="38" fill="#18181B" />
+          <circle cx="136" cy="148" r="10" fill="#FFFFFF" />
+          <circle cx="164" cy="176" r="5" fill="#FFFFFF" />
+        </>
+      );
+    case 'dragon':
+      return (
+        <>
+          <circle cx="150" cy="150" r="82" fill={spec.accent} opacity="0.22" />
+          <path d="M84 246 C62 162, 224 198, 206 108 C192 66, 118 68, 108 118" fill="none" stroke={spec.accent} strokeWidth="22" strokeLinecap="round" />
+          <circle cx="108" cy="116" r="18" fill={spec.secondary} />
+        </>
+      );
+    case 'whale':
+      return (
+        <>
+          <path d="M52 178 Q128 112 224 162 Q248 134 268 130 Q254 170 236 184 Q162 232 52 178 Z" fill={spec.secondary} />
+          <circle cx="102" cy="166" r="4" fill="#0C4A6E" />
+        </>
+      );
+    case 'deer':
+    case 'mountain':
+    case 'autumn':
+    case 'lake':
+    case 'waterfall':
+      return (
+        <>
+          <circle cx="206" cy="96" r="32" fill={spec.accent} opacity="0.85" />
+          <polygon points="24,254 114,124 202,254" fill={spec.secondary} />
+          <polygon points="108,254 198,112 276,254" fill={spec.accent} opacity="0.85" />
+          <rect x="24" y="254" width="252" height="28" fill={spec.secondary} opacity="0.5" />
+        </>
+      );
+    case 'cinema':
+    case 'film':
+      return (
+        <>
+          <circle cx="116" cy="120" r="42" fill="none" stroke={spec.accent} strokeWidth="8" />
+          <circle cx="192" cy="126" r="34" fill="none" stroke={spec.accent} strokeWidth="8" />
+          <rect x="86" y="168" width="128" height="72" rx="8" fill={spec.secondary} />
+        </>
+      );
+    case 'orbit':
+    case 'starmap':
+    case 'moon':
+      return (
+        <>
+          <circle cx="150" cy="154" r="56" fill={spec.accent} />
+          <ellipse cx="150" cy="154" rx="108" ry="24" fill="none" stroke={spec.secondary} strokeWidth="4" transform="rotate(-18 150 154)" />
+          <circle cx="72" cy="86" r="5" fill={spec.secondary} />
+          <circle cx="228" cy="214" r="4" fill={spec.secondary} />
+        </>
+      );
+    case 'vinyl':
+    case 'radio':
+      return (
+        <>
+          <circle cx="150" cy="154" r="82" fill={spec.accent} />
+          <circle cx="150" cy="154" r="54" fill="none" stroke={spec.secondary} strokeWidth="2" opacity="0.5" />
+          <circle cx="150" cy="154" r="24" fill={spec.secondary} />
+          <circle cx="150" cy="154" r="6" fill={spec.accent} />
+        </>
+      );
+    case 'sax':
+    case 'guitar':
+    case 'notes':
+    case 'piano':
+      return (
+        <>
+          <circle cx="150" cy="154" r="74" fill={spec.accent} opacity="0.2" />
+          <rect x="142" y="72" width="16" height="106" rx="6" fill={spec.accent} />
+          <circle cx="150" cy="204" r="42" fill={spec.accent} />
+          <circle cx="150" cy="204" r="14" fill={spec.bg} />
+        </>
+      );
+    case 'typo':
+      return (
+        <>
+          <rect x="38" y="64" width="224" height="196" fill={spec.accent} />
+          <text x="150" y="152" textAnchor="middle" fill={spec.secondary} fontSize="42" fontWeight="800" fontFamily="sans-serif">
+            GOOD
+          </text>
+          <text x="150" y="204" textAnchor="middle" fill={spec.secondary} fontSize="42" fontWeight="800" fontFamily="sans-serif">
+            VIBES
+          </text>
+        </>
+      );
+    case 'lines':
+      return (
+        <path
+          d="M110 245 C98 180, 96 116, 148 92 C196 74, 214 134, 190 176 C172 208, 134 212, 132 174 C130 144, 166 138, 174 162"
+          fill="none"
+          stroke={spec.accent}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      );
+    case 'torii':
+      return (
+        <>
+          <circle cx="150" cy="136" r="76" fill={spec.accent} />
+          <rect x="64" y="144" width="172" height="14" fill={spec.secondary} />
+          <rect x="82" y="170" width="136" height="8" fill={spec.secondary} />
+          <rect x="98" y="144" width="16" height="122" fill={spec.secondary} />
+          <rect x="186" y="144" width="16" height="122" fill={spec.secondary} />
+        </>
+      );
+    case 'car':
+      return (
+        <>
+          <circle cx="150" cy="122" r="56" fill={spec.secondary} opacity="0.3" />
+          <rect x="64" y="176" width="172" height="44" rx="14" fill={spec.accent} />
+          <path d="M96 176 L118 140 L182 140 L204 176 Z" fill={spec.accent} />
+          <circle cx="102" cy="222" r="18" fill="#18181B" />
+          <circle cx="198" cy="222" r="18" fill="#18181B" />
+        </>
+      );
+    case 'castle':
+      return (
+        <>
+          <rect x="86" y="138" width="128" height="132" fill={spec.accent} opacity="0.85" />
+          <polygon points="86,138 106,86 126,138" fill={spec.secondary} />
+          <polygon points="130,120 150,58 170,120" fill={spec.secondary} />
+          <polygon points="174,138 194,86 214,138" fill={spec.secondary} />
+          <rect x="132" y="212" width="36" height="58" rx="18" fill="#18181B" />
+        </>
+      );
+    case 'desert':
+      return (
+        <>
+          <circle cx="204" cy="96" r="34" fill={spec.accent} opacity="0.8" />
+          <path d="M24 220 Q100 184 176 220 Q232 246 276 210 L276 280 L24 280 Z" fill={spec.accent} />
+          <rect x="92" y="128" width="18" height="92" rx="9" fill={spec.secondary} />
+          <rect x="74" y="156" width="22" height="14" rx="7" fill={spec.secondary} />
+        </>
+      );
+    case 'cat':
+    case 'panda':
+    case 'fox':
+    case 'doggo':
+      return (
+        <>
+          <polygon points="94,132 104,76 138,112" fill={spec.accent} stroke="#18181B" strokeWidth="3" />
+          <polygon points="206,132 196,76 162,112" fill={spec.accent} stroke="#18181B" strokeWidth="3" />
+          <circle cx="150" cy="166" r="58" fill="#FFFFFF" stroke="#18181B" strokeWidth="3" />
+          <circle cx="130" cy="156" r="6" fill="#18181B" />
+          <circle cx="170" cy="156" r="6" fill="#18181B" />
+          <ellipse cx="150" cy="172" rx="9" ry="6" fill={spec.accent} />
+        </>
+      );
+    case 'penguin':
+      return (
+        <>
+          <ellipse cx="150" cy="176" rx="56" ry="74" fill={spec.accent} />
+          <ellipse cx="150" cy="186" rx="36" ry="52" fill="#FFFFFF" />
+          <circle cx="136" cy="144" r="5" fill="#FFFFFF" />
+          <circle cx="164" cy="144" r="5" fill="#FFFFFF" />
+          <polygon points="140,154 160,154 150,168" fill={spec.secondary} />
+        </>
+      );
+    case 'boba':
+      return (
+        <>
+          <rect x="142" y="64" width="16" height="58" fill={spec.secondary} />
+          <path d="M98 118 L202 118 L188 258 L112 258 Z" fill={spec.accent} stroke="#18181B" strokeWidth="3" />
+          <circle cx="132" cy="234" r="9" fill="#18181B" />
+          <circle cx="152" cy="238" r="9" fill="#18181B" />
+          <circle cx="170" cy="232" r="9" fill="#18181B" />
+        </>
+      );
+    case 'clouds':
+      return (
+        <>
+          <circle cx="110" cy="158" r="36" fill={spec.accent} />
+          <circle cx="150" cy="140" r="46" fill={spec.accent} />
+          <circle cx="192" cy="158" r="34" fill={spec.accent} />
+          <circle cx="136" cy="150" r="4" fill="#18181B" />
+          <circle cx="164" cy="150" r="4" fill="#18181B" />
+        </>
+      );
+    case 'house':
+      return (
+        <>
+          <polygon points="72,158 150,86 228,158" fill={spec.accent} stroke="#18181B" strokeWidth="3" />
+          <rect x="92" y="158" width="116" height="96" fill="#FFFFFF" stroke="#18181B" strokeWidth="3" />
+          <rect x="134" y="198" width="32" height="56" fill={spec.secondary} stroke="#18181B" strokeWidth="2.5" />
+        </>
+      );
+    case 'bauhaus':
+    case 'circles':
+    case 'abstract':
+    case 'stripes':
+      return (
+        <>
+          <rect x="46" y="62" width="96" height="96" fill={spec.accent} />
+          <circle cx="204" cy="110" r="48" fill={spec.secondary} />
+          <circle cx="118" cy="210" r="54" fill={spec.secondary} opacity="0.75" />
+          <rect x="150" y="176" width="104" height="84" fill={spec.accent} opacity="0.8" />
+        </>
+      );
+    case 'sunset':
+      return (
+        <>
+          <circle cx="150" cy="148" r="68" fill={spec.accent} />
+          <rect x="30" y="164" width="240" height="8" fill={spec.bg} />
+          <rect x="30" y="182" width="240" height="10" fill={spec.bg} />
+          <path d="M24 236 Q95 196 165 228 Q225 248 276 218 L276 278 L24 278 Z" fill={spec.secondary} />
+        </>
+      );
+    case 'tv':
+      return (
+        <>
+          <line x1="126" y1="64" x2="150" y2="96" stroke={spec.ink} strokeWidth="4" />
+          <line x1="174" y1="64" x2="150" y2="96" stroke={spec.ink} strokeWidth="4" />
+          <rect x="52" y="96" width="196" height="148" rx="16" fill={spec.accent} stroke={spec.ink} strokeWidth="3" />
+          <rect x="72" y="114" width="128" height="112" rx="10" fill="#1E293B" />
+          <circle cx="222" cy="146" r="10" fill={spec.secondary} />
+          <circle cx="222" cy="186" r="10" fill={spec.secondary} />
+        </>
+      );
+    case 'stranger':
+      return (
+        <>
+          <rect x="40" y="64" width="220" height="196" fill="#09090B" />
+          <circle cx="150" cy="134" r="58" fill={spec.accent} opacity="0.35" />
+          <line x1="60" y1="168" x2="240" y2="168" stroke={spec.accent} strokeWidth="3" />
+          <circle cx="102" cy="212" r="10" fill="#18181B" />
+          <circle cx="134" cy="206" r="11" fill="#18181B" />
+          <circle cx="166" cy="208" r="11" fill="#18181B" />
+          <circle cx="198" cy="212" r="10" fill="#18181B" />
+        </>
+      );
+    case 'hat':
+    case 'sherlock':
+      return (
+        <>
+          <circle cx="150" cy="146" r="68" fill={spec.accent} opacity="0.22" />
+          <ellipse cx="150" cy="154" rx="84" ry="18" fill={spec.accent} />
+          <path d="M98 152 L112 96 Q150 86 188 96 L202 152 Z" fill={spec.accent} />
+          <rect x="104" y="136" width="92" height="10" fill={spec.secondary} />
+        </>
+      );
+    case 'mugs':
+      return (
+        <>
+          <rect x="74" y="128" width="60" height="82" rx="8" fill={spec.accent} stroke={spec.ink} strokeWidth="3" />
+          <rect x="166" y="128" width="60" height="82" rx="8" fill={spec.secondary} stroke={spec.ink} strokeWidth="3" />
+          <path d="M94 114 Q102 96 94 82 M196 114 Q204 96 196 82" fill="none" stroke={spec.ink} strokeWidth="3" strokeLinecap="round" />
+        </>
+      );
+    case 'cards':
+      return (
+        <>
+          <rect x="86" y="88" width="76" height="114" rx="8" fill="#FFFFFF" stroke={spec.secondary} strokeWidth="3" transform="rotate(-10 124 145)" />
+          <rect x="136" y="96" width="76" height="114" rx="8" fill="#FFFFFF" stroke={spec.secondary} strokeWidth="3" transform="rotate(8 174 153)" />
+          <polygon points="174,132 188,154 174,176 160,154" fill={spec.secondary} />
+        </>
+      );
+    case 'cricket':
+      return (
+        <>
+          <rect x="128" y="82" width="22" height="112" rx="6" fill="#D97706" transform="rotate(18 139 138)" />
+          <rect x="116" y="182" width="10" height="44" rx="4" fill="#18181B" transform="rotate(18 121 204)" />
+          <circle cx="192" cy="194" r="18" fill={spec.secondary} />
+          <line x1="178" y1="184" x2="206" y2="204" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="3 3" />
+        </>
+      );
+    case 'football':
+      return (
+        <>
+          <circle cx="150" cy="156" r="74" fill="#FFFFFF" stroke="#18181B" strokeWidth="3" />
+          <polygon points="150,126 178,146 168,178 132,178 122,146" fill="#18181B" />
+          <circle cx="150" cy="156" r="74" fill="none" stroke={spec.secondary} strokeWidth="4" opacity="0.65" />
+        </>
+      );
+    case 'kpop':
+      return (
+        <>
+          <circle cx="150" cy="132" r="64" fill={spec.accent} opacity="0.25" />
+          <circle cx="150" cy="132" r="38" fill={spec.secondary} />
+          <rect x="142" y="168" width="16" height="92" rx="6" fill="#F8FAFC" />
+        </>
+      );
+    case 'robot':
+      return (
+        <>
+          <line x1="150" y1="68" x2="150" y2="96" stroke={spec.ink} strokeWidth="4" />
+          <circle cx="150" cy="64" r="7" fill={spec.secondary} />
+          <rect x="92" y="96" width="116" height="96" rx="14" fill={spec.accent} stroke={spec.ink} strokeWidth="3" />
+          <circle cx="128" cy="136" r="12" fill="#FFFFFF" />
+          <circle cx="172" cy="136" r="12" fill="#FFFFFF" />
+          <rect x="122" y="164" width="56" height="12" rx="4" fill="#18181B" />
+        </>
+      );
+    case 'alien':
+      return (
+        <>
+          <path d="M150 86 C100 86, 86 140, 114 196 C132 228, 168 228, 186 196 C214 140, 200 86, 150 86 Z" fill={spec.accent} />
+          <ellipse cx="126" cy="148" rx="16" ry="24" fill="#09090B" transform="rotate(-18 126 148)" />
+          <ellipse cx="174" cy="148" rx="16" ry="24" fill="#09090B" transform="rotate(18 174 148)" />
+        </>
+      );
+    case 'clock':
+      return (
+        <>
+          <circle cx="150" cy="156" r="82" fill="#FAF8F5" stroke={spec.ink} strokeWidth="5" />
+          <circle cx="150" cy="156" r="68" fill="none" stroke={spec.secondary} strokeWidth="1.5" strokeDasharray="4 6" />
+          <line x1="150" y1="156" x2="150" y2="104" stroke={spec.ink} strokeWidth="4" strokeLinecap="round" />
+          <line x1="150" y1="156" x2="188" y2="176" stroke={spec.secondary} strokeWidth="4" strokeLinecap="round" />
+        </>
+      );
+    case 'mind':
+      return (
+        <>
+          <circle cx="150" cy="148" r="68" fill={spec.accent} opacity="0.28" />
+          <circle cx="150" cy="148" r="44" fill="none" stroke={spec.secondary} strokeWidth="3" />
+          <circle cx="150" cy="148" r="20" fill={spec.accent} />
+          <line x1="76" y1="148" x2="224" y2="148" stroke={spec.secondary} strokeWidth="2" />
+          <line x1="150" y1="74" x2="150" y2="222" stroke={spec.secondary} strokeWidth="2" />
+        </>
+      );
+    case 'tropical':
+    case 'coral':
+      return (
+        <>
+          <circle cx="204" cy="100" r="36" fill={spec.secondary} opacity="0.85" />
+          <path d="M110 258 Q126 184 148 126" fill="none" stroke={spec.accent} strokeWidth="10" strokeLinecap="round" />
+          <path d="M148 126 Q102 108 78 134 M148 126 Q192 104 216 132 M148 126 Q142 82 174 80" fill="none" stroke={spec.accent} strokeWidth="7" strokeLinecap="round" />
+          <rect x="24" y="250" width="252" height="28" fill={spec.accent} opacity="0.35" />
+        </>
+      );
+    case 'zen':
+      return (
+        <>
+          <circle cx="150" cy="146" r="72" fill={spec.secondary} opacity="0.2" />
+          <ellipse cx="150" cy="232" rx="56" ry="18" fill={spec.accent} />
+          <ellipse cx="150" cy="196" rx="42" ry="15" fill={spec.accent} opacity="0.85" />
+          <ellipse cx="150" cy="166" rx="28" ry="12" fill={spec.accent} opacity="0.7" />
+        </>
+      );
+    default:
+      return (
+        <>
+          <circle cx="150" cy="148" r="76" fill={spec.accent} opacity="0.85" />
+          <circle cx="178" cy="176" r="44" fill={spec.secondary} opacity="0.8" />
+        </>
+      );
+  }
+}
+
+function renderSheetArtwork(key: string) {
+  const spec: SheetSpec = SHEET_SPECS[key] || {
+    bg: '#EFECE4',
+    accent: '#D97706',
+    secondary: '#1E293B',
+    ink: '#18181B',
+    label: key.replace(/_/g, ' ').toUpperCase(),
+    sub: 'GALLERY PRINT',
+    motif: 'abstract',
+  };
+
+  return (
+    <SvgGalleryFrame bgWall="#EFECE6" frameColor="#18181B">
+      <svg viewBox="0 0 300 400" className="w-full h-full" aria-hidden="true">
+        <rect width="300" height="400" fill={spec.bg} />
+        {renderSheetMotif(spec)}
+        <text
+          x="150"
+          y="336"
+          textAnchor="middle"
+          fill={spec.ink}
+          fontSize="17"
+          fontWeight="700"
+          letterSpacing="2"
+          fontFamily="sans-serif"
+        >
+          {spec.label}
+        </text>
+        <text
+          x="150"
+          y="358"
+          textAnchor="middle"
+          fill={spec.ink}
+          opacity="0.72"
+          fontSize="9.5"
+          letterSpacing="1.6"
+          fontFamily="monospace"
+        >
+          {spec.sub}
+        </text>
+      </svg>
+    </SvgGalleryFrame>
+  );
 }
 
 export function PosterVisual({imageUrl, alt, className = ''}: PosterVisualProps) {

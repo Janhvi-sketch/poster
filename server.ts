@@ -521,6 +521,917 @@ const SEED_PRODUCTS = [
     image_url: 'svg:custom_soundwave',
     sizes: DEFAULT_SIZES,
   },
+  // Full catalog imported from attached poster sheet
+  {
+    id: 'sheet-neon-samurai',
+    name: 'Neon Samurai',
+    category: 'Anime Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Bold neon silhouette samurai poster print on 250gsm archival matte paper.',
+    image_url: 'svg:sheet_samurai_neon',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-dreamscape',
+    name: 'Dreamscape',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Twilight pastel mountain dreamscape wall art print with calm horizon gradients.',
+    image_url: 'svg:sheet_dreamscape',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-pixel-galaxy',
+    name: 'Pixel Galaxy',
+    category: 'Gaming Posters',
+    price: 149,
+    stockCount: 30,
+    description: 'Retro 8-bit astronaut explorer artwork printed on crisp matte stock.',
+    image_url: 'svg:sheet_pixel_astronaut',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-lotus-serenity',
+    name: 'Lotus Serenity',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 28,
+    description: 'Tranquil blooming lotus over dark calm water for serene bedroom and studio walls.',
+    image_url: 'svg:sheet_lotus',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-arcade',
+    name: 'Retro Arcade',
+    category: 'Gaming Posters',
+    price: 159,
+    stockCount: 22,
+    description: 'Classic Game Over arcade cabinet poster with vibrant CRT pixel glow.',
+    image_url: 'svg:sheet_retro_arcade',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-midnight-train',
+    name: 'Midnight Train',
+    category: 'Anime Posters',
+    price: 189,
+    stockCount: 22,
+    description: 'Atmospheric anime station platform at dusk with warm glowing commuter cars.',
+    image_url: 'svg:sheet_midnight_train',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-wave-rider',
+    name: 'Wave Rider',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Classic Japanese woodblock ocean wave study in deep indigo and warm cream.',
+    image_url: 'svg:sheet_wave_rider',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-cyber-city',
+    name: 'Cyber City',
+    category: 'Gaming Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Futuristic rain-slicked neon skyline poster for gaming setups and desks.',
+    image_url: 'svg:sheet_cyber_city',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-space-voyager',
+    name: 'Space Voyager',
+    category: 'Aesthetic Posters',
+    price: 219,
+    stockCount: 18,
+    description: 'Cherry blossom moonlit sky with serene orbital vista on heavy archival paper.',
+    image_url: 'svg:sheet_space_voyager',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-sunset',
+    name: 'Retro Sunset',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 30,
+    description: 'Warm synth-horizon striped sun over silhouetted pines and lake.',
+    image_url: 'svg:sheet_retro_sunset',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-manga-eyes',
+    name: 'Manga Eyes',
+    category: 'Anime Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Sharp monochrome manga ink close-up illustration on pure crisp ivory stock.',
+    image_url: 'svg:sheet_manga_eyes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-dragons-roar',
+    name: "Dragon's Roar",
+    category: 'Anime Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Fierce Eastern dragon framed in crimson embers and dark ink brush strokes.',
+    image_url: 'svg:sheet_dragon',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-ocean-depths',
+    name: 'Ocean Depths',
+    category: 'Aesthetic Posters',
+    price: 189,
+    stockCount: 20,
+    description: 'Deep cobalt ocean humpback whale silhouette bathed in sunlit water rays.',
+    image_url: 'svg:sheet_whale',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-forest-spirit',
+    name: 'Forest Spirit',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 26,
+    description: 'Golden woodland stag standing inside a sunlit emerald pine clearing.',
+    image_url: 'svg:sheet_forest_spirit',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-neon-dreams',
+    name: 'Neon Dreams',
+    category: 'Gaming Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Glowing electric gamepad print tailored for modern gaming rooms.',
+    image_url: 'svg:sheet_neon_controller',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-vintage-cinema',
+    name: 'Vintage Cinema',
+    category: 'Movie Posters',
+    price: 169,
+    stockCount: 24,
+    description: 'Warm amber 35mm cinema projector tribute on textured cotton rag paper.',
+    image_url: 'svg:sheet_vintage_cinema',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-galactic-orbit',
+    name: 'Galactic Orbit',
+    category: 'Movie Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Ringed cosmic exoplanet and starfield sci-fi cinema print.',
+    image_url: 'svg:sheet_galactic_orbit',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-sakura-street',
+    name: 'Sakura Street',
+    category: 'Anime Posters',
+    price: 179,
+    stockCount: 30,
+    description: 'Traditional Kyoto lantern street lined with blooming cherry blossoms.',
+    image_url: 'svg:sheet_sakura_street',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-vinyl-vibes',
+    name: 'Vinyl Vibes',
+    category: 'Music Posters',
+    price: 169,
+    stockCount: 24,
+    description: 'Bold burnt-orange mid-century vinyl turntable sleeve study.',
+    image_url: 'svg:sheet_vinyl_vibes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-jazz-night',
+    name: 'Jazz Night',
+    category: 'Music Posters',
+    price: 179,
+    stockCount: 22,
+    description: 'Warm golden brass saxophone poster celebrating late-night jazz clubs.',
+    image_url: 'svg:sheet_jazz_night',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-bold-typography',
+    name: 'Good Vibes Typography',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'High-impact mustard and charcoal GOOD VIBES typographic wall print.',
+    image_url: 'svg:sheet_good_vibes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-minimal-lines',
+    name: 'Minimal Lines',
+    category: 'Aesthetic Posters',
+    price: 129,
+    stockCount: 30,
+    description: 'Single continuous-line portrait art print on soft warm oatmeal paper.',
+    image_url: 'svg:sheet_minimal_lines',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-floral-whispers',
+    name: 'Floral Whispers',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Botanical wildflower stem study in terracotta and sage green.',
+    image_url: 'svg:sheet_floral',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-samurai-sunset',
+    name: 'Samurai Sunset',
+    category: 'Anime Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Crimson dusk torii gate silhouette framed against a blazing setting sun.',
+    image_url: 'svg:sheet_samurai_sunset',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-city-lights',
+    name: 'City Lights',
+    category: 'Anime Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Dazzling anime metropolis avenue with violet and cyan reflections.',
+    image_url: 'svg:sheet_city_lights',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-film',
+    name: 'Retro Film Reel',
+    category: 'Movie Posters',
+    price: 169,
+    stockCount: 22,
+    description: 'Minimalist golden film reel and classic cinema typography poster.',
+    image_url: 'svg:sheet_retro_film',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-horizon-chase',
+    name: 'Horizon Chase',
+    category: 'Gaming Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Outrun sports coupe racing toward a neon-lit coastal sunset.',
+    image_url: 'svg:sheet_horizon_chase',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-magic-realm',
+    name: 'Magic Realm',
+    category: 'Gaming Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Enchanted twilight spires rising above misty blue peaks.',
+    image_url: 'svg:sheet_magic_realm',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-desert-wind',
+    name: 'Desert Wind',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Warm minimalist saguaro cactus and terracotta canyon dunes.',
+    image_url: 'svg:sheet_desert_wind',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-tokyo-nights',
+    name: 'Tokyo Nights',
+    category: 'Anime Posters',
+    price: 199,
+    stockCount: 22,
+    description: 'Illuminated Tokyo Tower rising above midnight indigo skyscrapers.',
+    image_url: 'svg:sheet_tokyo_nights',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-street-art',
+    name: 'Street Art',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 30,
+    description: 'Expressive urban graffiti stencil wall print in bold primary colors.',
+    image_url: 'svg:sheet_street_art',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-vintage-car',
+    name: 'Vintage Car',
+    category: 'Movie Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Classic crimson roadster parked along a retro coastal highway.',
+    image_url: 'svg:sheet_vintage_car',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-mountain-trail',
+    name: 'Mountain Trail',
+    category: 'Aesthetic Posters',
+    price: 189,
+    stockCount: 20,
+    description: 'Crisp alpine valley trail leading toward snow-dusted peaks.',
+    image_url: 'svg:sheet_mountain_trail',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-cosmic-cat',
+    name: 'Cosmic Cat',
+    category: 'Anime Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Adorable space-suited anime kitty floating among distant stars.',
+    image_url: 'svg:sheet_cosmic_cat',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-galaxy-mind',
+    name: 'Galaxy Mind',
+    category: 'Aesthetic Posters',
+    price: 199,
+    stockCount: 22,
+    description: 'Surreal neural constellation silhouette glowing in deep cosmic violet.',
+    image_url: 'svg:sheet_galaxy_mind',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-radio',
+    name: 'Retro Radio',
+    category: 'Music Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Mid-century analog FM receiver illustration on warm parchment paper.',
+    image_url: 'svg:sheet_retro_radio',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-zen-garden',
+    name: 'Zen Garden',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Balanced river stones and misty bamboo ripples for calm focus.',
+    image_url: 'svg:sheet_zen_garden',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-fantasy-castle',
+    name: 'Fantasy Castle',
+    category: 'Gaming Posters',
+    price: 219,
+    stockCount: 18,
+    description: 'Grand stone RPG fortress perched above golden cloud valleys.',
+    image_url: 'svg:sheet_fantasy_castle',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-heroic-pose',
+    name: 'Heroic Pose',
+    category: 'Anime Posters',
+    price: 189,
+    stockCount: 22,
+    description: 'Dramatic shonen warrior silhouette framed against a blazing amber sky.',
+    image_url: 'svg:sheet_heroic_pose',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-natures-calm',
+    name: "Nature's Calm",
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Still mirror lake reflecting quiet pine hills at dawn.',
+    image_url: 'svg:sheet_natures_calm',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-game',
+    name: 'Game On Retro',
+    category: 'Gaming Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Bold GAME ON handheld console tribute in crisp arcade typography.',
+    image_url: 'svg:sheet_game_on',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-abstract-flow',
+    name: 'Abstract Flow',
+    category: 'Aesthetic Posters',
+    price: 159,
+    stockCount: 28,
+    description: 'Fluid warm terracotta and sage organic waves on matte paper.',
+    image_url: 'svg:sheet_abstract_flow',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-kpop-vibes',
+    name: 'K-POP Vibes',
+    category: 'K-pop Posters',
+    price: 199,
+    stockCount: 24,
+    description: 'Glowing concert lightstick poster in lavender and electric violet.',
+    image_url: 'svg:sheet_kpop_vibes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-seoul-skyline',
+    name: 'Seoul Skyline',
+    category: 'K-pop Posters',
+    price: 179,
+    stockCount: 22,
+    description: 'Namsan Tower rising over violet twilight Seoul city lights.',
+    image_url: 'svg:sheet_seoul_skyline',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-cricket-fever',
+    name: 'Cricket Fever',
+    category: 'Gaming Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Minimalist willow bat, red leather ball, and wickets wall print.',
+    image_url: 'svg:sheet_cricket',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-football-life',
+    name: 'Football Life',
+    category: 'Gaming Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Floodlit stadium pitch and classic match ball artwork.',
+    image_url: 'svg:sheet_football',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-music-notes',
+    name: 'Music Notes',
+    category: 'Music Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Clean ink treble clef and rhythmic melody sheet print.',
+    image_url: 'svg:sheet_music_notes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-guitar-dreams',
+    name: 'Guitar Dreams',
+    category: 'Music Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Warm sunset acoustic guitar silhouette on deep amber tones.',
+    image_url: 'svg:sheet_guitar',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-piano-melody',
+    name: 'Piano Melody',
+    category: 'Music Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'High-contrast overhead ivory and ebony grand piano keys study.',
+    image_url: 'svg:sheet_piano',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-tv',
+    name: 'Retro TV',
+    category: 'TV Series Posters',
+    price: 169,
+    stockCount: 22,
+    description: 'Mid-century wooden CRT television collector illustration.',
+    image_url: 'svg:sheet_retro_tv',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-stranger-things',
+    name: 'Hawkins Midnight',
+    category: 'TV Series Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Crimson 80s supernatural bicycle silhouette under dark forest pines.',
+    image_url: 'svg:sheet_stranger',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-breaking-bad',
+    name: 'Heisenberg Hat Study',
+    category: 'TV Series Posters',
+    price: 189,
+    stockCount: 22,
+    description: 'Iconic desert amber pork-pie hat and sunglasses tribute print.',
+    image_url: 'svg:sheet_breaking_bad',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-friends-forever',
+    name: 'Central Coffee Mugs',
+    category: 'TV Series Posters',
+    price: 169,
+    stockCount: 18,
+    description: 'Cozy sitcom coffeehouse mugs illustration on warm cafe cream.',
+    image_url: 'svg:sheet_friends',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-sherlock-holmes',
+    name: 'Sherlock Detective',
+    category: 'TV Series Posters',
+    price: 179,
+    stockCount: 22,
+    description: 'Classic Victorian deerstalker silhouette amidst London fog.',
+    image_url: 'svg:sheet_sherlock',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-house-of-cards',
+    name: 'Paper Office & Cards',
+    category: 'TV Series Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Sharp monochrome drama and desk mug collector print.',
+    image_url: 'svg:sheet_house_cards',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-cosmic-journey',
+    name: 'Cosmic Journey',
+    category: 'Movie Posters',
+    price: 219,
+    stockCount: 18,
+    description: 'Lone stargazer beneath a luminous blue spiral nebula.',
+    image_url: 'svg:sheet_cosmic_journey',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-robot-dreams',
+    name: 'Robot Dreams',
+    category: 'Movie Posters',
+    price: 189,
+    stockCount: 20,
+    description: 'Charming retro-futuristic tin companion portrait on clean ivory.',
+    image_url: 'svg:sheet_robot',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-future-tech',
+    name: 'Future Tech',
+    category: 'Movie Posters',
+    price: 169,
+    stockCount: 24,
+    description: 'Illuminated cyan holographic sci-fi interface study.',
+    image_url: 'svg:sheet_future_tech',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-space-odyssey',
+    name: 'Space Odyssey',
+    category: 'Movie Posters',
+    price: 199,
+    stockCount: 22,
+    description: 'Classic helmet reflection overlooking a distant blue planet.',
+    image_url: 'svg:sheet_space_odyssey',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-alien-world',
+    name: 'Alien World',
+    category: 'Movie Posters',
+    price: 179,
+    stockCount: 26,
+    description: 'Retro pulp sci-fi visitor portrait in emerald and obsidian.',
+    image_url: 'svg:sheet_alien',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-star-map',
+    name: 'Star Map',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Deep navy celestial constellation chart with crisp white lines.',
+    image_url: 'svg:sheet_star_map',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-planetary-view',
+    name: 'Planetary View',
+    category: 'Movie Posters',
+    price: 199,
+    stockCount: 24,
+    description: 'Orbital horizon curve lit by solar flare over deep space.',
+    image_url: 'svg:sheet_planetary',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-lunar-eclipse',
+    name: 'Lunar Eclipse',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 22,
+    description: 'Antique celestial dial and astronomical moon phase study.',
+    image_url: 'svg:sheet_lunar_clock',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-nebula-dream',
+    name: 'Nebula Dream',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Crescent moon rising through a quiet indigo starfield.',
+    image_url: 'svg:sheet_nebula_moon',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-calm-waters',
+    name: 'Calm Waters',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Serene alpine fjord landscape with soft morning mist.',
+    image_url: 'svg:sheet_calm_waters',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-autumn-path',
+    name: 'Autumn Path',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Golden amber maple avenue bathed in late afternoon sun.',
+    image_url: 'svg:sheet_autumn_path',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-snowy-peak',
+    name: 'Snowy Peak',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Crisp winter mountain summit framed in cool slate blue.',
+    image_url: 'svg:sheet_snowy_peak',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-tropical-vibes',
+    name: 'Tropical Vibes',
+    category: 'Aesthetic Posters',
+    price: 199,
+    stockCount: 20,
+    description: 'Sun-drenched coastal palm silhouettes over turquoise surf.',
+    image_url: 'svg:sheet_tropical',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-coral-reef',
+    name: 'Coral Reef',
+    category: 'Aesthetic Posters',
+    price: 189,
+    stockCount: 26,
+    description: 'Vibrant marine reef fish and swaying sea anemones print.',
+    image_url: 'svg:sheet_coral_reef',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-leaf-study',
+    name: 'Leaf Study',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Pressed botanical specimen study on warm natural archival paper.',
+    image_url: 'svg:sheet_leaf_study',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-desert-dunes',
+    name: 'Desert Dunes',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 22,
+    description: 'Sculpted golden sand dunes under a warm minimalist sky.',
+    image_url: 'svg:sheet_desert_dunes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-forest-path',
+    name: 'Forest Path',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 22,
+    description: 'Sunbeams filtering through tall emerald woodland trunks.',
+    image_url: 'svg:sheet_forest_path',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-waterfall',
+    name: 'Waterfall Mist',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Lush mossy canyon cascade in tranquil slate and emerald.',
+    image_url: 'svg:sheet_waterfall',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-minimal-circle',
+    name: 'Minimal Circle',
+    category: 'Aesthetic Posters',
+    price: 129,
+    stockCount: 30,
+    description: 'Overlapping warm ochre and burnt sienna translucent spheres.',
+    image_url: 'svg:sheet_minimal_circle',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-geometric-art',
+    name: 'Geometric Art',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Playful mid-century abstract circles and cobalt triangles.',
+    image_url: 'svg:sheet_geometric',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-modern-shapes',
+    name: 'Modern Shapes',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Crisp stacked triangular color study in teal, crimson, and amber.',
+    image_url: 'svg:sheet_modern_shapes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-color-blocks',
+    name: 'Color Blocks',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Minimalist primary color-field blocks on crisp gallery paper.',
+    image_url: 'svg:sheet_color_blocks',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-fluid-forms',
+    name: 'Fluid Forms',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Smooth undulating psychedelic ribbon waves in coral and cobalt.',
+    image_url: 'svg:sheet_fluid_forms',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-bold-stripes',
+    name: 'Bold Stripes',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Diagonal warm sunset stripes in magenta, ochre, and violet.',
+    image_url: 'svg:sheet_bold_stripes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-bauhaus-style',
+    name: 'Bauhaus Style',
+    category: 'Aesthetic Posters',
+    price: 169,
+    stockCount: 24,
+    description: 'Structured grid study in black, crimson, ochre, and cream.',
+    image_url: 'svg:sheet_bauhaus_grid',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-retro-shapes',
+    name: 'Retro Shapes',
+    category: 'Aesthetic Posters',
+    price: 179,
+    stockCount: 24,
+    description: '70s geometric arches and warm burnt-orange blocks.',
+    image_url: 'svg:sheet_retro_shapes',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-artistic-blend',
+    name: 'Artistic Blend',
+    category: 'Aesthetic Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Soft overlapping primary color spheres on clean studio white.',
+    image_url: 'svg:sheet_artistic_blend',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-kawaii-cat',
+    name: 'Kawaii Cat',
+    category: 'Anime Posters',
+    price: 149,
+    stockCount: 28,
+    description: 'Cute pastel cartoon kitty face print for cozy study desks and rooms.',
+    image_url: 'svg:sheet_kawaii_cat',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-panda-love',
+    name: 'Panda Love',
+    category: 'Anime Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Adorable monochrome cartoon panda holding bamboo on soft cream.',
+    image_url: 'svg:sheet_panda',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-little-fox',
+    name: 'Little Fox',
+    category: 'Anime Posters',
+    price: 179,
+    stockCount: 24,
+    description: 'Charming illustrated cartoon red fox portrait on warm ivory paper.',
+    image_url: 'svg:sheet_little_fox',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-happy-penguin',
+    name: 'Happy Penguin',
+    category: 'Anime Posters',
+    price: 149,
+    stockCount: 22,
+    description: 'Cheerful waddling cartoon penguin poster print on crisp off-white.',
+    image_url: 'svg:sheet_penguin',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-bubble-tea',
+    name: 'Bubble Tea',
+    category: 'Anime Posters',
+    price: 169,
+    stockCount: 26,
+    description: 'Cute blushing cartoon boba milk tea cup illustration.',
+    image_url: 'svg:sheet_boba',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-dreamy-clouds',
+    name: 'Dreamy Clouds',
+    category: 'Anime Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Soft smiling cartoon clouds floating across a pastel sky.',
+    image_url: 'svg:sheet_clouds',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-starry-night',
+    name: 'Starry Night Cute',
+    category: 'Anime Posters',
+    price: 149,
+    stockCount: 24,
+    description: 'Dreamy cartoon crescent moon and twinkling stars on midnight blue.',
+    image_url: 'svg:sheet_starry_cute',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-cozy-home',
+    name: 'Cozy Home',
+    category: 'Anime Posters',
+    price: 169,
+    stockCount: 24,
+    description: 'Storybook pastel cottage cartoon illustration with warm windows.',
+    image_url: 'svg:sheet_cozy_home',
+    sizes: DEFAULT_SIZES,
+  },
+  {
+    id: 'sheet-happy-doggo',
+    name: 'Happy Doggo',
+    category: 'Anime Posters',
+    price: 149,
+    stockCount: 26,
+    description: 'Cheerful cartoon Shiba puppy portrait on soft sunshine cream.',
+    image_url: 'svg:sheet_doggo',
+    sizes: DEFAULT_SIZES,
+  },
 ];
 
 function seedAndSyncCatalog() {
@@ -528,7 +1439,7 @@ function seedAndSyncCatalog() {
     .prepare("SELECT value FROM admin_config WHERE key = 'catalog_seed_version'")
     .get() as {value: string} | undefined;
 
-  if (versionRow?.value === 'v2_reasonable_anime_cartoon') return;
+  if (versionRow?.value === 'v3_full_sheet_catalog') return;
 
   const upsert = db.prepare(`
     INSERT INTO products (id, name, category, price, description, image_url, sizes_json, in_stock, stock_count, created_at)
@@ -555,7 +1466,7 @@ function seedAndSyncCatalog() {
       });
     }
     db.prepare(
-      "INSERT OR REPLACE INTO admin_config (key, value) VALUES ('catalog_seed_version', 'v2_reasonable_anime_cartoon')",
+      "INSERT OR REPLACE INTO admin_config (key, value) VALUES ('catalog_seed_version', 'v3_full_sheet_catalog')",
     ).run();
   });
   tx();
@@ -796,12 +1707,29 @@ function validateCustomerInput(body: Record<string, unknown>) {
 }
 
 function getRazorpayCredentials() {
-  const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
-  const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
-  if (!keyId || !keySecret) {
+  const requestedMode = (process.env.RAZORPAY_MODE || 'test').trim().toLowerCase();
+
+  if (requestedMode === 'live') {
+    const liveId = (process.env.RAZORPAY_LIVE_KEY_ID || process.env.RAZORPAY_KEY_ID || '').trim();
+    const liveSecret = (
+      process.env.RAZORPAY_LIVE_KEY_SECRET ||
+      process.env.RAZORPAY_KEY_SECRET ||
+      ''
+    ).trim();
+    if (!liveId || !liveSecret) return null;
+    return {keyId: liveId, keySecret: liveSecret};
+  }
+
+  const testId = (process.env.RAZORPAY_TEST_KEY_ID || process.env.RAZORPAY_KEY_ID || '').trim();
+  const testSecret = (
+    process.env.RAZORPAY_TEST_KEY_SECRET ||
+    process.env.RAZORPAY_KEY_SECRET ||
+    ''
+  ).trim();
+  if (!testId || !testSecret) {
     return null;
   }
-  return {keyId, keySecret};
+  return {keyId: testId, keySecret: testSecret};
 }
 
 async function createApp() {
@@ -1320,8 +2248,8 @@ async function createApp() {
 
   // Admin auth status
   app.get('/api/admin/status', (_req, res) => {
-    const envPass = (process.env.ADMIN_PASSWORD || '').trim();
-    if (envPass) {
+    const envCode = (process.env.ADMIN_ACCESS_CODE || process.env.ADMIN_PASSWORD || '').trim();
+    if (envCode) {
       res.json({configured: true, source: 'env'});
       return;
     }
@@ -1331,45 +2259,25 @@ async function createApp() {
     res.json({configured: Boolean(dbRow), source: dbRow ? 'db' : 'none'});
   });
 
-  // One-time admin password setup
-  app.post('/api/admin/setup', (req, res) => {
-    const envPass = (process.env.ADMIN_PASSWORD || '').trim();
-    if (envPass) {
-      res.status(409).json({error: 'Admin password is already configured via environment secrets.'});
-      return;
-    }
-    const existing = db
-      .prepare("SELECT value FROM admin_config WHERE key = 'password_hash'")
-      .get() as {value: string} | undefined;
-    if (existing) {
-      res.status(409).json({error: 'Admin password has already been claimed. Please sign in.'});
-      return;
-    }
+  // Unified mobile-friendly admin access (accepts simple 4+ character code; claims first-run code automatically)
+  app.post('/api/admin/access', (req, res) => {
+    const rawCode =
+      typeof req.body?.code === 'string'
+        ? req.body.code
+        : typeof req.body?.password === 'string'
+          ? req.body.password
+          : '';
+    const code = rawCode.trim();
 
-    const password = typeof req.body?.password === 'string' ? req.body.password : '';
-    if (password.length < 8 || password.length > 128) {
-      res.status(400).json({error: 'Choose an admin password between 8 and 128 characters.'});
+    if (code.length < 4 || code.length > 128) {
+      res.status(400).json({error: 'Enter an admin code of at least 4 characters.'});
       return;
     }
 
-    const hash = hashPassword(password);
-    db.prepare("INSERT INTO admin_config (key, value) VALUES ('password_hash', ?)").run(hash);
-
-    res.json({token: signAdminToken()});
-  });
-
-  // Admin login
-  app.post('/api/admin/login', (req, res) => {
-    const password = typeof req.body?.password === 'string' ? req.body.password : '';
-    if (!password) {
-      res.status(400).json({error: 'Please enter the admin password.'});
-      return;
-    }
-
-    const envPass = (process.env.ADMIN_PASSWORD || '').trim();
-    if (envPass) {
-      if (!safeEqualStrings(password, envPass)) {
-        res.status(401).json({error: 'Incorrect admin password.'});
+    const envCode = (process.env.ADMIN_ACCESS_CODE || process.env.ADMIN_PASSWORD || '').trim();
+    if (envCode) {
+      if (!safeEqualStrings(code, envCode)) {
+        res.status(401).json({error: 'Incorrect admin access code.'});
         return;
       }
       res.json({token: signAdminToken()});
@@ -1381,12 +2289,78 @@ async function createApp() {
       .get() as {value: string} | undefined;
 
     if (!dbRow) {
-      res.status(400).json({error: 'Admin password not yet configured. Complete setup first.'});
+      const hash = hashPassword(code);
+      db.prepare("INSERT INTO admin_config (key, value) VALUES ('password_hash', ?)").run(hash);
+      res.json({token: signAdminToken(), claimed: true});
+      return;
+    }
+
+    if (!verifyPasswordHash(code, dbRow.value)) {
+      res.status(401).json({error: 'Incorrect admin access code.'});
+      return;
+    }
+
+    res.json({token: signAdminToken()});
+  });
+
+  // Legacy admin setup endpoint (supports 4+ char simple code)
+  app.post('/api/admin/setup', (req, res) => {
+    const envCode = (process.env.ADMIN_ACCESS_CODE || process.env.ADMIN_PASSWORD || '').trim();
+    if (envCode) {
+      res.status(409).json({error: 'Admin code is already configured via environment secrets.'});
+      return;
+    }
+    const existing = db
+      .prepare("SELECT value FROM admin_config WHERE key = 'password_hash'")
+      .get() as {value: string} | undefined;
+    if (existing) {
+      res.status(409).json({error: 'Admin code has already been set. Please sign in.'});
+      return;
+    }
+
+    const password = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
+    if (password.length < 4 || password.length > 128) {
+      res.status(400).json({error: 'Choose an admin code between 4 and 128 characters.'});
+      return;
+    }
+
+    const hash = hashPassword(password);
+    db.prepare("INSERT INTO admin_config (key, value) VALUES ('password_hash', ?)").run(hash);
+
+    res.json({token: signAdminToken()});
+  });
+
+  // Legacy admin login endpoint
+  app.post('/api/admin/login', (req, res) => {
+    const password = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
+    if (!password) {
+      res.status(400).json({error: 'Please enter the admin code.'});
+      return;
+    }
+
+    const envCode = (process.env.ADMIN_ACCESS_CODE || process.env.ADMIN_PASSWORD || '').trim();
+    if (envCode) {
+      if (!safeEqualStrings(password, envCode)) {
+        res.status(401).json({error: 'Incorrect admin access code.'});
+        return;
+      }
+      res.json({token: signAdminToken()});
+      return;
+    }
+
+    const dbRow = db
+      .prepare("SELECT value FROM admin_config WHERE key = 'password_hash'")
+      .get() as {value: string} | undefined;
+
+    if (!dbRow) {
+      const hash = hashPassword(password);
+      db.prepare("INSERT INTO admin_config (key, value) VALUES ('password_hash', ?)").run(hash);
+      res.json({token: signAdminToken()});
       return;
     }
 
     if (!verifyPasswordHash(password, dbRow.value)) {
-      res.status(401).json({error: 'Incorrect admin password.'});
+      res.status(401).json({error: 'Incorrect admin access code.'});
       return;
     }
 
