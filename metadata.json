@@ -1,0 +1,6 @@
+{
+  "name": "POSTER HUB",
+  "description": "Curated archival wall art and posters across anime, cinema, gaming, music, aesthetic, K-pop, TV series, and custom prints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
